@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Form</title>
+  <style>
+    body {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-size: 16px;
+      background: #fff;
+      padding: 30px;
+    }
+    form {
+      max-width: 680px;
+    }
+    fieldset {
+      border: 1px solid #999;
+      margin-bottom: 16px;
+      padding: 10px 16px 14px;
+    }
+    legend {
+      font-size: 13px;
+      color: #333;
+      padding: 0 4px;
+    }
+    /* --------*/ 
+    .field-row {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .field-row label {
+      width: 130px;
+      min-width: 130px;
+      padding-top: 3px;
+      color: #222;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    textarea,
+    select {
+      border: 1px solid #aaa;
+      padding: 2px 4px;
+      font-size: 13px;
+      font-family: sans-serif;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"] {
+      width: 180px;
+      height: 20px;
+    }
+
+    textarea {
+      width: 400px;
+      height: 80px;
+      resize: vertical;
+    }
+
+    select {
+      height: 22px;
+    }
+
+    .checkbox-group,
+    .radio-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: 2px;
+    }
+
+    .checkbox-group label,
+    .radio-group label {
+      width: auto;
+      min-width: auto;
+      padding-top: 0;
+    }
+
+    .submit-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    button[type="submit"] {
+      background-color: blue;
+      border-radius: 4px;
+      color: #fff;
+      border: none;
+      padding: 6px 16px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+  <form action="https://teach-backend-fawn.vercel.app/api/product" method="POST" enctype="multipart/form-data">
+
+    <fieldset>
+      <legend>General Info</legend>
+
+      <div class="field-row">
+        <label for="itemName">Item Name</label>
+        <input type="text" id="itemName" name="itemName" value="Wireless Mouse">
+      </div>
+
+      <div class="field-row">
+        <label for="itemDescription">Description</label>
+        <textarea id="itemDescription" name="itemDescription">RAZER mouse.</textarea>
+      </div>
+
+      <div class="field-row">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="notSpecified">notSpecified</option>
+          <option value="consumption">consumption</option>
+          <option value="household">household</option>
+          <option value="electronic" selected>electronic</option>
+          <option value="gadget">gadget</option>
+          <option value="why do i exist"></option>
+        </select>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Misc.</legend>
+
+      <div class="field-row">
+        <label for="inventoryAmount">Inventory Amount</label>
+        <input type="number" id="inventoryAmount" name="inventoryAmount" value="50">
+      </div>
+
+      <div class="field-row">
+        <label for="listPrice">List price</label>
+        <input type="number" id="listPrice" name="listPrice" value="299">
+      </div>
+
+      <div class="field-row">
+        <label>Available Stores</label>
+        <div class="checkbox-group">
+          <input type="checkbox" id="storeBangkok" name="availableStore[]" value="Bangkok" checked>
+          <label for="storeBangkok">Bangkok</label>
+          <input type="checkbox" id="storePattaya" name="availableStore[]" value="Pattaya" checked>
+          <label for="storePattaya">Pattaya</label>
+          <input type="checkbox" id="storePhuket" name="availableStore[]" value="Phuket">
+          <label for="storePhuket">Phuket</label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label>Available Stores</label>
+        <div class="radio-group">
+          <input type="radio" id="statusActive" name="status" value="Active" checked>
+          <label for="statusActive">Active</label>
+          <input type="radio" id="statusInactive" name="status" value="Inactive">
+          <label for="statusInactive">Inactive</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Staff</legend>
+
+      <div class="field-row">
+        <label for="staffEmail">Staff Email</label>
+        <input type="email" id="staffEmail" name="staffEmail" value="smaple@mail.com">
+      </div>
+    </fieldset>
+
+    <div class="submit-row">
+      <button type="submit">Submit Form</button>
+    </div>
+
+  </form>
+</body>
+</html>
